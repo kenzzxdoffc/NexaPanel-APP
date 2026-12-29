@@ -79,6 +79,8 @@ Nexa Panel adalah control panel HP dengan tampilan minimalis dan animasi halus. 
 
 > Kalau muncul pesan aplikasi tidak terpasang, hapus versi lama dulu.
 
+---
+
 ## 🎮 Cara pakai
 
 | Ingin | Langkah |
@@ -104,6 +106,8 @@ flowchart LR
   D --> E[Tag dan Release otomatis]
 ```
 
+---
+
 ## 🗂 Struktur proyek
 
 Isi `NexaPanel.zip`:
@@ -121,6 +125,8 @@ app/
     └── res/drawable/ic.xml        # ikon aplikasi
 ```
 
+---
+
 ## 🔐 Izin dan privasi
 
 | Izin | Kegunaan |
@@ -130,6 +136,8 @@ app/
 | Getar | Timer dan tombol getar |
 
 Aplikasi ini **tidak meminta izin internet**.
+
+---
 
 ## ❓ Tanya jawab
 
@@ -145,6 +153,8 @@ Folder `Android` dilewati, dan daftar dibatasi 3.000 file terbesar per pindaian.
 **Actions gagal, bagaimana?**
 Buka log yang merah, salin pesan error-nya, lalu buat **Issue** di repo ini.
 
+---
+
 ## 🤝 Kontribusi
 
 Ide dan laporan bug bisa dikirim lewat **Issues**. Perbaikan kode bisa lewat **Pull Request**.
@@ -155,10 +165,13 @@ Ide dan laporan bug bisa dikirim lewat **Issues**. Perbaikan kode bisa lewat **P
 
 <p align="center"><b>Tekan tombol ⭐ Star di kanan atas repo ini ya!</b></p>
 
+---
+
 ## 👤 Pembuat
 
-**KenzzXD** · GitHub: [github.com/KenzzXD](https://github.com/KenzzXD)
+**KenzzXD** · GitHub: [github.com/kenzzxdoffc](https://github.com/kenzzxdoffc)
 
 ## 📄 Lisensi
 
-Proyek ini memakai [Lisensi MIT](LICENSE). Hak cipta © 2026 KenzzXD.
+Proyek ini memakai [Lisensi MIT](LICENSE).
+Hak cipta © 2026 KenzzXD.
