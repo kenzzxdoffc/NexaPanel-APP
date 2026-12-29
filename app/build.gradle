@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'id.nexa.panel'
+  compileSdk 34
+  defaultConfig { applicationId 'id.nexa.panel'; minSdk 24; targetSdk 34; versionCode 3; versionName '2.1' }
+}
