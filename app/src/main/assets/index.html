@@ -1,0 +1,104 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#eef0fb;--card:#fff;--ink:#1b1840;--mute:#6b6893;--a:#0fa88a;--b:#7656e8;--c:#d97a06}
+.dark{--bg:#151233;--card:#211c4d;--ink:#f2f0ff;--mute:#a7a2d6;--a:#4de1c1;--b:#a48bff;--c:#ffb454}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px sans-serif;padding:18px 16px 96px;transition:.5s}
+h1{font-size:22px}h2{font-size:17px;margin-bottom:10px}
+header{display:flex;justify-content:space-between;align-items:center}
+button{border:0;border-radius:14px;padding:12px 16px;background:var(--b);color:#fff;font-weight:700;transition:transform .2s}
+button:active{transform:scale(.9)}
+section{display:none}section.on{display:block}section.on>*{animation:in .5s both}section.on>*:nth-child(2){animation-delay:.08s}section.on>*:nth-child(3){animation-delay:.16s}
+#th{position:relative;width:48px;height:48px}#th svg{position:absolute;inset:12px;width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;transition:transform .6s,opacity .4s}
+.moon,.dark .sun{opacity:1;transform:none}.sun,.dark .moon{opacity:0;transform:rotate(-180deg) scale(.2)}
+select,textarea,.in{width:100%;padding:11px;margin-top:8px;border-radius:12px;border:2px solid var(--b);background:var(--card);color:inherit;font:inherit}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-top:14px}
+svg{width:100%;max-width:300px;display:block;margin:auto}circle{fill:none;stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.big{font-size:44px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.bar{height:9px;background:var(--bg);border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--a);transition:width .9s cubic-bezier(.3,1.5,.5,1)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0}.kv span{color:var(--mute);word-break:break-all}
+.load{width:54px;height:54px;border:6px solid var(--bg);border-top-color:var(--c);border-radius:50%;animation:spin .8s linear infinite;margin:12px auto}
+input{width:80px;padding:11px;border-radius:12px;border:2px solid var(--b);background:none;color:inherit}
+nav{position:fixed;bottom:12px;left:12px;right:12px;display:flex;background:var(--card);border-radius:22px;padding:6px;box-shadow:0 4px 24px #0004}
+nav button{flex:1;background:none;color:var(--mute);padding:12px 0}nav button.on{background:var(--b);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<body class="dark">
+<header><h1>Nexa Panel</h1><button id="th" aria-label="Ganti tema"><svg class="sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 1110 3a7 7 0 0011 11z"/></svg></button></header>
+<section class="on">
+ <div class="card"><svg viewBox="0 0 240 240"><g id="rings"></g><text id="tm" x="120" y="126" text-anchor="middle" font-size="30" font-weight="800" fill="currentColor"></text><text id="dt" x="120" y="148" text-anchor="middle" font-size="10" fill="currentColor"></text></svg></div>
+ <div class="card"><h2>Stopwatch</h2><div class="big" id="sw">00:00.0</div><div class="row"><button id="go">Mulai</button><button id="rs">Reset</button></div></div>
+ <div class="card"><h2>Timer</h2><div class="big" id="td">00:00</div><div class="row"><input id="mn" type="number" value="1" min="1" aria-label="Menit"><button id="ts">Mulai timer (menit)</button></div></div>
+</section>
+<section><div class="card" id="mon"></div><div class="card" id="spec"></div></section>
+<section><div class="card"><h2>Skor performa</h2><div class="big" id="sc">0</div><div id="det"></div><div class="row"><button id="bn">Tes sekarang</button></div></div></section>
+<section><div class="card"><h2>Pembersih file</h2><p>Menampilkan semua file, dari yang terbesar. Foto dan dokumen ikut tampil, dan yang dihapus tidak bisa kembali.</p><div class="row"><button id="sn">Pindai</button><button id="dl">Hapus yang dicentang</button></div></div><div class="card"><select id="cat" aria-label="Jenis file"></select><label class="kv">Pilih semua yang tampil<input type="checkbox" id="sa" style="width:22px"></label></div><div class="card" id="ls">Belum dipindai.</div></section>
+<section><div class="card"><h2>Alat cepat</h2><div class="row" id="tools"></div></div><div class="card"><h2>Kalkulator</h2><input class="in" id="ex" placeholder="12*(3+4)"><div class="big" id="er">0</div></div>
+<div class="card"><h2>Konversi</h2><input class="in" id="cv" type="number" value="1"><select id="cu"></select><div class="big" id="cr"></div></div>
+<div class="card"><h2>Kata sandi</h2><p id="pw" class="kv"></p><div class="row"><button id="mk">Buat sandi</button></div></div>
+<div class="card"><h2>Hitung dan acak</h2><div class="big" id="ct">0</div><div class="row"><button id="pl">Tambah 1</button><button id="zr">Nol</button><button id="dc">Lempar dadu</button><button id="cn">Koin</button></div></div>
+<div class="card"><h2>Indeks massa tubuh</h2><input class="in" id="bb" type="number" placeholder="Berat (kg)"><input class="in" id="tb" type="number" placeholder="Tinggi (cm)"><div class="big" id="bm">-</div></div>
+<div class="card"><h2>Catatan</h2><textarea id="nt" rows="4"></textarea></div>
+</section>
+<nav></nav>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],p=n=>String(n).padStart(2,'0'),gb=b=>(b/1073741824).toFixed(1)+' GB';
+const size=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.ceil(b/1024)+' KB';
+document.body.className=localStorage.t??'dark';
+$('#th').onclick=()=>{let b=document.body;b.className=b.className?'':'dark';localStorage.t=b.className};
+['Jam','Spek','Skor','Bersih','Alat'].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;if(!i)b.className='on';b.onclick=()=>{all('nav button,section').forEach(e=>e.classList.remove('on'));b.classList.add('on');all('section')[i].classList.add('on')};$('nav').append(b)});
+const R=[[110,'--b'],[94,'--a'],[78,'--c']];
+$('#rings').innerHTML=R.map(([r,c])=>`<circle cx="120" cy="120" r="${r}" style="stroke:var(${c})" stroke-dasharray="${2*Math.PI*r}"/>`).join('');
+let sw=0,run=0,end=0;
+function tick(){let d=new Date,s=d.getSeconds()+d.getMilliseconds()/1000,m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;
+[h/12,m/60,s/60].forEach((f,i)=>all('circle')[i].style.strokeDashoffset=2*Math.PI*R[i][0]*(1-f));
+$('#tm').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+$('#dt').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+let t=sw+(run?Date.now()-run:0);$('#sw').textContent=p(t/60000|0)+':'+p((t/1000|0)%60)+'.'+((t/100|0)%10);
+if(end){let l=Math.max(0,Math.ceil((end-Date.now())/1000));$('#td').textContent=p(l/60|0)+':'+p(l%60);if(!l){end=0;A.vibrate(1500);alert('Waktu habis')}}
+requestAnimationFrame(tick)}tick();
+$('#go').onclick=e=>{if(run){sw+=Date.now()-run;run=0}else run=Date.now();e.target.textContent=run?'Jeda':'Mulai'};
+$('#rs').onclick=()=>{sw=run=0;$('#go').textContent='Mulai'};
+$('#ts').onclick=()=>end=Date.now()+Math.max(1,+$('#mn').value)*60000;
+const kv=(k,v)=>`<div class="kv">${k}<span>${v}</span></div>`;
+$('#mon').innerHTML='<h2>Pemantau langsung</h2>'+['RAM terpakai','Penyimpanan terpakai','Baterai'].map(n=>`<div class="kv">${n}<span></span></div><div class="bar"><i></i></div>`).join('');
+function info(){let d=JSON.parse(A.info());
+[[1-d.ramF/d.ramT,gb(d.ramT-d.ramF)+' / '+gb(d.ramT)],[1-d.romF/d.romT,gb(d.romT-d.romF)+' / '+gb(d.romT)],[d.bat/100,d.bat+'%']].forEach(([f,t],i)=>{all('#mon span')[i].textContent=t;all('#mon i')[i].style.width=f*100+'%'});
+$('#spec').innerHTML='<h2>Spesifikasi</h2>'+[['Model',d.model],['Android',d.android],['Chipset',d.chip],['Inti CPU',d.cores],['Frekuensi inti 0',d.mhz],['Layar',d.screen],['Suhu baterai',d.temp+' °C'],['Voltase',d.volt+' mV']].map(x=>kv(...x)).join('')}
+info();setInterval(info,2000);
+$('#bn').onclick=()=>{$('#bn').disabled=true;$('#sc').innerHTML='<div class="load"></div>';$('#det').textContent='';A.bench()};
+function benched(r){$('#bn').disabled=false;if(!r){$('#sc').textContent='Gagal';return}
+let total=Object.values(r).reduce((a,b)=>a+b),t0=performance.now();
+(function up(t){let f=Math.max(0,Math.min(1,(t-t0)/1500));$('#sc').textContent=Math.round(total*(1-(1-f)**3)).toLocaleString('id-ID');if(f<1)requestAnimationFrame(up)})(t0);
+$('#det').innerHTML=Object.entries(r).map(([k,v])=>kv(k,v.toLocaleString('id-ID'))).join('')}
+const K={Foto:/\.(jpe?g|png|gif|webp|heic)$/i,Video:/\.(mp4|mkv|3gp|mov|webm)$/i,Audio:/\.(mp3|m4a|wav|ogg|opus|flac)$/i,Dokumen:/\.(pdf|docx?|xlsx?|pptx?|txt)$/i,APK:/\.apk$/i,Sampah:/\.(tmp|temp|log)$/i};
+['Semua',...Object.keys(K),'Lainnya'].forEach(n=>$('#cat').add(new Option(n)));
+let F=[],T=0;
+function show(){const c=$('#cat').value,l=$('#ls');$('#sa').checked=false;
+const v=F.map((f,i)=>[f,i]).filter(([f])=>c=='Semua'||(c=='Lainnya'?!Object.values(K).some(r=>r.test(f.n)):K[c].test(f.n)));
+l.textContent=v.length?v.length+' file, '+size(v.reduce((a,[f])=>a+f.s,0))+(T>F.length?' ('+F.length+' terbesar dari '+T+'; pindai lagi setelah menghapus)':''):'Tidak ada file di sini.';
+v.forEach(([f,i])=>{let e=document.createElement('label');e.className='kv';let c=document.createElement('input'),n=document.createElement('span'),s=document.createElement('b');c.type='checkbox';c.value=i;c.style.width='22px';n.style.flex=1;n.textContent=f.n.replace('/storage/emulated/0/','');s.textContent=size(f.s);e.append(c,n,s);l.append(e)})}
+$('#sn').onclick=()=>{$('#ls').innerHTML='<div class="load"></div>';A.scan()};
+function needPerm(){$('#ls').textContent='Aktifkan izin akses file, kembali ke sini, lalu tekan Pindai lagi.'}
+function scanned(a,t){F=a;T=t;show()}
+$('#cat').onchange=show;
+$('#sa').onchange=e=>all('#ls input').forEach(c=>c.checked=e.target.checked);
+$('#dl').onclick=()=>{let ids=all('#ls input:checked').map(c=>+c.value);if(!ids.length)return;
+if(confirm('Hapus permanen '+ids.length+' file ('+size(ids.reduce((a,i)=>a+F[i].s,0))+')?')&&(ids.length<20||confirm('Yakin? File tidak bisa dikembalikan.')))A.delete(JSON.stringify(ids))};
+function deleted(n){alert(size(n)+' dibebaskan');$('#sn').click()}
+$('#ex').oninput=e=>{const x=e.target.value;try{$('#er').textContent=/^[\d+\-*\/().% ]+$/.test(x)?+Function('return '+x)().toFixed(8):0}catch(_){$('#er').textContent='...'}};
+const U=[['km ke mil',x=>x*.621371],['cm ke inci',x=>x/2.54],['kg ke pon',x=>x*2.20462],['°C ke °F',x=>x*1.8+32],['GB ke MB',x=>x*1024]];
+U.forEach(([n],i)=>$('#cu').add(new Option(n,i)));
+const conv=()=>$('#cr').textContent=+U[$('#cu').value][1](+$('#cv').value).toFixed(3);$('#cv').oninput=$('#cu').onchange=conv;conv();
+$('#mk').onclick=()=>{const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*';$('#pw').textContent=[...crypto.getRandomValues(new Uint32Array(16))].map(n=>c[n%c.length]).join('')};
+let ct=0;const set=v=>$('#ct').textContent=v;
+$('#pl').onclick=()=>set(++ct);$('#zr').onclick=()=>set(ct=0);$('#dc').onclick=()=>set(1+Math.random()*6|0);$('#cn').onclick=()=>set(Math.random()<.5?'Angka':'Gambar');
+$('#bb').oninput=$('#tb').oninput=()=>{const b=+$('#bb').value,t=$('#tb').value/100;$('#bm').textContent=b&&t?(b/t/t).toFixed(1):'-'};
+try{$('#nt').value=localStorage.n||''}catch(e){}
+$('#nt').oninput=e=>{try{localStorage.n=e.target.value}catch(_){}};
+let lamp=false;
+[['Senter',()=>A.torch(lamp=!lamp)],['Getar',()=>A.vibrate(500)],...[['Wi-Fi','WIFI'],['Bluetooth','BLUETOOTH'],['Layar','DISPLAY'],['Suara','SOUND'],['Baterai','BATTERY_SAVER'],['Aplikasi','APPLICATION'],['Lokasi','LOCATION_SOURCE'],['Tanggal','DATE'],['Penyimpanan','INTERNAL_STORAGE'],['Keamanan','SECURITY']].map(([n,a])=>[n,()=>A.open('android.settings.'+a+'_SETTINGS')])].forEach(([n,f])=>{let b=document.createElement('button');b.textContent=n;b.onclick=f;$('#tools').append(b)});
+</script>
