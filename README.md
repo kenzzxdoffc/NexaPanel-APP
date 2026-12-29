@@ -24,9 +24,13 @@ Dibuat oleh <a href="https://github.com/KenzzXD"><b>KenzzXD</b></a></p>
 - [Tanya jawab](#-tanya-jawab)
 - [Lisensi](#-lisensi)
 
+---
+
 ## 💡 Tentang
 
 Nexa Panel adalah control panel HP dengan tampilan minimalis dan animasi halus. Antarmukanya dibuat dengan HTML, CSS, dan JavaScript, lalu dihubungkan ke fitur Android lewat Java. Tidak ada library tambahan, jadi proyeknya ringkas dan mudah diubah.
+
+---
 
 ## ✨ Fitur
 
